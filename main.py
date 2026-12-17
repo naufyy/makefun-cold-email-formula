@@ -1,25 +1,23 @@
 import os
 
-ENTRY = """SUBJECT (pick one):
-1. {{company}} + {{product}}: 2-minute teardown
-2. Saw {{trigger}} at {{company}}
-3. Quick idea for {{team}}'s {{metric}}
+TEXT = """SUBJECTS: 1) [First name], [specific leak] at [Company]? 2) [Number] [units] lost to [manual step] 3) Quick teardown: [page/process]
 
-Hi {{first_name}},
+OPENER: Saw [exact detail: job post, pricing page, new location] at [Company]. Teams like [peer] use [Product] to cut [manual step] from [X hours] to [Y minutes]. No peer proof? Say: we timed that same step at [X] minutes on [date].
 
-Saw {{trigger: hire / launch / post}} at {{company}} — teams at that stage usually lose {{pain_number}} hours a week to {{specific_pain}}. {{product}} fixes that by {{one_mechanism}}, so {{role}} gets {{outcome}} without {{usual_cost}}.
+BODY: I recorded a two-minute teardown of [their page/process] showing where [cost/delay] leaks and the one change that plugs it. No deck, no inflated math: just your numbers, [metric] before and after.
 
-Proof: {{similar_company}} cut {{metric}} by {{result}}% in {{days}} days. No proof yet? Swap in: "Happy to run it on your last {{sample_size}} {{records}} and show the gap before you pay anything."
+CTA: Reply "send" and I will share the teardown. If [manual step] is already handled, reply "handled" and I will close the loop.
 
-Reply "send" and I'll share a 2-minute teardown of {{company}}'s {{process}} — no call needed. Not useful? Say so and I'll close the loop.
+FOLLOW-UP (3 days later): [First name], floating this up once. The teardown still stands: [specific leak], [number], two minutes. Want it, or should I send it to [other owner] instead?
 
-— {{sender}}, {{title}}
+SIGN-OFF: [Name], [Role]. P.S. Wrong month? Reply with a better one and I will return then, not before."""
 
-FOLLOW-UP (day 3):
-Subject: Re: {{company}} teardown
-{{first_name}}, floating this up — want the 2-minute version, or should I send it to whoever owns {{process}}? One word is fine: "send" or "pass"."""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY + "\n")
-print(len(ENTRY))
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(TEXT)
+
+
+if __name__ == "__main__":
+    main()
